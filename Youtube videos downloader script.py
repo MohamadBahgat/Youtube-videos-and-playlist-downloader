@@ -51,7 +51,7 @@ def download_playlist_first_n(playlist_url, n, output_path):
         'format': 'bestvideo+bestaudio/best',  # Download best video and audio quality
         'outtmpl': output_path,  # Output file name template
         'merge_output_format': 'mp4',   # Force merge into MP4
-        # 'ffmpeg_location': r'C:\ffmpeg\bin',  # Uncomment if ffmpeg not in PATH
+        'ffmpeg_location': r'C:\ffmpeg\bin',  # Uncomment if ffmpeg not in PATH
         'playlist_items': f"1-{n}",  # Download only the first n items
         'ignoreerrors': True,
         'verbose': True,
@@ -76,7 +76,7 @@ def download_playlist_items(playlist_url, items, output_path):
         'format': 'bestvideo+bestaudio/best',  # Download best video and audio quality
         'outtmpl': output_path,  # Output file name template
         'merge_output_format': 'mp4',   # Force merge into MP4
-        # 'ffmpeg_location': r'C:\ffmpeg\bin',  # Uncomment if ffmpeg not in PATH
+        'ffmpeg_location': r'C:\ffmpeg\bin',  # Uncomment if ffmpeg not in PATH
         'playlist_items': items,  # Download only specified items
         'ignoreerrors': True,
         'verbose': True,
@@ -111,14 +111,14 @@ if __name__ == '__main__':
     df_titles = playlist_title_info(playlist_url)
 
     # Print the DataFrame to show the data
-    print(df_titles.index.tolist())
+#    print(df_titles.index.tolist())
 
     # Save the DataFrame to a CSV file
  #   df_titles.to_csv('playlist_titles.csv', index=False)
-    print("playlist_titles.csv has been successfully created.")
+ #   print("playlist_titles.csv has been successfully created.")
 
     # Save the DataFrame to an Excel file
  #   df_titles.to_excel('playlist_titles.xlsx', index=False)
-    print("playlist_titles.xlsx has been successfully created.")
+ #   print("playlist_titles.xlsx has been successfully created.")
 
-    download_playlist_items(playlist_url, "2", output_path)
+    download_playlist_items(playlist_url, "1-61", output_path)
